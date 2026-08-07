@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Neon Arena</title>
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #05060a;
+        overflow: hidden;
+        /* Sin gestos del navegador (scroll, pull-to-refresh, pinch-zoom) en toda la página. */
+        touch-action: none;
+        overscroll-behavior: none;
+        /* Bloquea selección de texto y el callout de iOS al mantener presionado mientras se juega. */
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        /* Quita el flash gris del tap en Android/Chrome. */
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* La arena ocupa toda la pantalla, contemplando los insets de pantallas con notch. */
+      #app {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        width: 100dvw;
+        height: 100vh;
+        height: 100dvh;
+        touch-action: none;
+      }
+      canvas { display: block; }
+      /* Los inputs del lobby SÍ deben permitir selección/edición de texto. */
+      input, textarea {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

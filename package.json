@@ -1,0 +1,17 @@
+{
+  "name": "neon-arena",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "dev": "npm run dev:server & npm run dev:client",
+    "test": "npm run test -w server",
+    "build": "npm run build -w client"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+.DS_Store
+*.sqlite
+server/data/
+.vercel
+.agents/
+.codex/
+.impeccable/
+CLAUDE.md

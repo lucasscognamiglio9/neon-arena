@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060a" />
+    <title>Neon Arena — Visual Atlas</title>
+    <link rel="stylesheet" href="/src/atlas.css" />
+    <style>
+      #atlas-boot-fallback {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        visibility: hidden;
+        background: #05060a;
+        color: #f5f7ff;
+        font: 600 16px/1.5 system-ui, sans-serif;
+        animation: reveal-atlas-fallback 0s 1.5s forwards;
+      }
+      #atlas-boot-fallback div { max-width: 620px; border: 1px solid #5865f2; padding: 24px; }
+      #atlas-boot-fallback strong { display: block; margin-bottom: 8px; font-size: 20px; }
+      #atlas-boot-fallback code { color: #aeb6ff; }
+      @keyframes reveal-atlas-fallback { to { visibility: visible; } }
+    </style>
+  </head>
+  <body>
+    <div id="atlas-boot-fallback" role="alert">
+      <div>
+        <strong>El Visual Atlas necesita el servidor de Neon Arena.</strong>
+        Abrilo desde <code>/atlas.html</code> en Vite, Preview o Vercel. El visor de archivos del editor no puede cargar sus módulos, estilos ni canvas.
+      </div>
+    </div>
+    <main class="atlas-shell" id="atlas-app">
+      <header class="atlas-header">
+        <a class="atlas-back" href="/" aria-label="Volver a Neon Arena">← Arena</a>
+        <div>
+          <p class="atlas-wordmark">NEON ARENA / VISUAL ATLAS</p>
+          <h1>Lectura visual de la arena</h1>
+          <p class="lede">Un inventario vivo de las formas, estados y materiales que componen la arena. Cada preview usa los renderers reales del juego.</p>
+        </div>
+        <p class="header-status" aria-label="Estado de la herramienta">LIVE / 8-WAY / PROCEDURAL</p>
+      </header>
+
+      <section class="atlas-layout" aria-label="Visual Atlas">
+        <aside class="atlas-sidebar">
+          <div class="panel-section panel-filter panel-gallery">
+            <div class="section-heading">
+              <span class="section-kicker">INVENTARIO</span>
+              <span class="count" id="atlas-count">0</span>
+            </div>
+            <label class="search-field" for="atlas-search">
+              <span class="sr-only">Buscar entrada</span>
+              <input id="atlas-search" class="search-control" type="search" placeholder="Buscar por nombre, id o ref…" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <div class="filter-grid" id="atlas-filters" role="group" aria-label="Filtrar inventario"></div>
+            <div class="gallery-grid" id="atlas-gallery" role="listbox" aria-label="Galería de entradas"></div>
+            <label class="field-label sr-only" for="atlas-item">Entrada<select id="atlas-item" class="select-control"></select></label>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-heading"><span class="section-kicker">ESTADO</span><span class="live-dot" aria-hidden="true"></span></div>
+            <div class="control-grid">
+              <label class="field-label" for="atlas-animation">Animación<select id="atlas-animation" class="select-control"></select></label>
+              <label class="field-label" for="atlas-facing">Facing<select id="atlas-facing" class="select-control"></select></label>
+              <label class="field-label" for="atlas-state">Estado<select id="atlas-state" class="select-control"></select></label>
+              <label class="field-label range-field" for="atlas-scale">Escala <output id="atlas-scale-value">1.0×</output><input id="atlas-scale" type="range" min="0.65" max="1.75" value="1" step="0.05" /></label>
+            </div>
+            <div class="state-matrix-wrap">
+              <div class="matrix-heading"><span>STATE × FACING</span><span class="matrix-help">click para fijar</span></div>
+              <div class="state-matrix" id="atlas-state-matrix" role="grid" aria-label="Matriz de estados y facings"></div>
+            </div>
+          </div>
+
+          <div class="panel-section panel-timeline">
+            <div class="section-heading"><span class="section-kicker">TIMELINE</span><output id="atlas-timeline-value">0 ms</output></div>
+            <div class="timeline-row">
+              <button class="icon-button" id="atlas-rewind" type="button" aria-label="Volver al inicio" title="Volver al inicio">↶</button>
+              <button class="action-button action-button--play" id="atlas-pause" type="button">Pausar <kbd>Space</kbd></button>
+              <button class="icon-button" id="atlas-step-back" type="button" aria-label="Frame anterior" title="Frame anterior">‹</button>
+              <button class="icon-button" id="atlas-step" type="button" aria-label="Frame siguiente" title="Frame siguiente" disabled>›</button>
+              <label class="speed-field" for="atlas-speed">Velocidad<select id="atlas-speed" class="select-control"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+            </div>
+            <label class="timeline-field" for="atlas-timeline"><span class="sr-only">Posición de timeline</span><input id="atlas-timeline" type="range" min="0" max="2200" value="0" step="20" /></label>
+            <div class="timeline-scale"><span>0</span><span id="atlas-timeline-end">2.2 s</span></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-heading"><span class="section-kicker">MATERIAL</span></div>
+            <div class="edit-grid">
+              <label class="field-label" for="atlas-color">Color principal<input id="atlas-color" class="color-control" type="color" value="#39ff14" /></label>
+              <label class="field-label" for="atlas-weapon">Arma<select id="atlas-weapon" class="select-control"></select></label>
+            </div>
+            <label class="toggle-field" for="atlas-fx"><input id="atlas-fx" type="checkbox" checked /><span>FX, halos y ambient</span><kbd>F</kbd></label>
+            <label class="field-label" for="atlas-compare-entry">Comparar con<select id="atlas-compare-entry" class="select-control"></select></label>
+            <div class="button-row">
+              <button class="action-button action-button--accent" id="atlas-compare" type="button">Comparar variante</button>
+            </div>
+            <label class="field-label" for="atlas-background">Escenario<select id="atlas-background" class="select-control">
+              <option value="void">Void / spotlight</option>
+              <option value="zone">Arena / zonas</option>
+              <option value="props">Arena / props + zonas</option>
+            </select></label>
+            <p class="hint">Los entornos usan <code>ZoneBackground</code> y <code>Props</code> sin copias de atlas.</p>
+          </div>
+
+          <div class="panel-section panel-shortcuts">
+            <div class="section-heading"><span class="section-kicker">ATAJOS</span></div>
+            <p><kbd>←</kbd><kbd>→</kbd> cambiar entrada · <kbd>1–7</kbd> categoría · <kbd>Space</kbd> pausa · <kbd>.</kbd> step · <kbd>/</kbd> buscar · <kbd>F</kbd> FX</p>
+          </div>
+
+          <div class="panel-section panel-export">
+            <div class="section-heading"><span class="section-kicker">EXPORTAR</span><span class="export-status" id="atlas-export-status" role="status" aria-live="polite"></span></div>
+            <div class="export-row">
+              <button class="action-button" id="atlas-copy-json" type="button">Copiar JSON</button>
+              <button class="action-button" id="atlas-download-json" type="button">Descargar</button>
+            </div>
+            <p class="hint">El JSON incluye entry, profile, estado, facing y materiales para reproducir la toma.</p>
+          </div>
+
+          <a class="docs-link" href="/docs/visual-atlas.html">Abrir notas locales del Atlas ↗</a>
+        </aside>
+
+        <section class="atlas-stage" aria-label="Preview renderizado">
+          <div class="stage-toolbar">
+            <div><span class="stage-label">LIVE PREVIEW</span><span class="stage-meta" id="atlas-source">procedural</span><span class="stage-meta stage-meta--compare" id="atlas-compare-badge"></span></div>
+            <div class="stage-status" id="atlas-status" role="status" aria-live="polite">RENDER READY</div>
+          </div>
+          <div class="canvas-wrap" id="atlas-canvas" aria-label="Canvas de preview Phaser"></div>
+          <div class="stage-footer">
+            <div class="entry-rail" id="atlas-entry-rail" aria-label="Entradas cercanas"></div>
+            <div class="coordinate-readout" id="atlas-readout">E · idle · 1.0× · 0 ms</div>
+          </div>
+        </section>
+
+        <aside class="atlas-inspector" aria-label="Inspector de entrada">
+          <div class="inspector-card">
+            <p class="section-kicker">INSPECTOR</p>
+            <div class="inspector-title-row"><h2 id="atlas-title">Jugador</h2><span class="inspector-category" id="atlas-category">characters</span></div>
+            <p class="inspector-description" id="atlas-description"></p>
+            <dl class="inspector-list">
+              <div><dt>source</dt><dd id="atlas-inspector-source">procedural-pixel</dd></div>
+              <div><dt>id</dt><dd id="atlas-inspector-id">player</dd></div>
+              <div><dt>ref</dt><dd id="atlas-inspector-ref">—</dd></div>
+              <div><dt>variant</dt><dd id="atlas-inspector-variant">A / primary</dd></div>
+            </dl>
+          </div>
+          <div class="inspector-card inspector-card--notes">
+            <p class="section-kicker">LECTURA</p>
+            <p id="atlas-notes">La vista muestra la silueta del renderer procedural con sus capas de sombra, cuerpo, arma y FX.</p>
+            <div class="tag-list" id="atlas-tags"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/src/atlas.ts"></script>
+  </body>
+</html>

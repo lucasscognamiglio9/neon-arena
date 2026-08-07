@@ -1,0 +1,22 @@
+{
+  "name": "server",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "TSX_TSCONFIG_PATH=../tsconfig.base.json tsx watch src/index.ts",
+    "start": "TSX_TSCONFIG_PATH=../tsconfig.base.json tsx src/index.ts",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@colyseus/schema": "^2.0.0",
+    "@neon/shared": "*",
+    "colyseus": "^0.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
