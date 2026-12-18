@@ -1,38 +1,28 @@
 # Neon Arena
 
-Arena `.io` PvPvE en navegador (mobile + laptop). Twin-stick, auto-aim assist, último en
-pie contra otros jugadores mientras sobrevivís a una horda. Estética neon por código.
+A browser `.io` arena for mobile and laptop. Twin-stick, aim assist, last player standing against other players while a horde attacks. All visuals are drawn in code.
 
 ## Stack
 
-- **client/** — Phaser 3 + Vite (render neon, input, audio)
-- **server/** — Colyseus (servidor autoritativo, game loop, sync de estado)
-- **shared/** — schema de estado + constantes (fuente de verdad compartida)
+- **client/**: Phaser 3 + Vite (rendering, input, audio)
+- **server/**: Colyseus (authoritative server, game loop, state sync)
+- **shared/**: state schema and constants
 
-## Correr en local
+## Run locally
 
 ```bash
 npm install
 npm run dev:server   # ws://localhost:2567
 npm run dev:client   # http://localhost:5173
-npm test             # tests de la simulación (vitest)
+npm test             # simulation tests (Vitest)
 ```
 
-Abrí dos pestañas en :5173 para jugar contra vos mismo; los slots faltantes se rellenan
-con bots.
+Open two tabs on :5173 to play against yourself; empty slots fill with bots.
 
-### Demo pública sin backend
-
-El deploy estático de Vercel funciona sin WebSocket: si `VITE_SERVER` no está
-configurado, el lobby ofrece `JUGAR ARENA LOCAL` y ejecuta Practice Mode contra
-bots en el navegador. No es multiplayer ni genera una sala compartible. Para
-habilitar create/join en local, configurá `VITE_SERVER=ws://localhost:2567` antes
-de iniciar Vite. En desktop el mouse apunta continuamente y el arma dispara
-automáticamente según su cadencia; touch conserva el stick derecho explícito.
-Ver [`docs/practice-mode.md`](docs/practice-mode.md).
+The static Vercel deploy runs without a server: when `VITE_SERVER` is not set, the lobby offers a local practice mode against bots in the browser. See [`docs/practice-mode.md`](docs/practice-mode.md).
 
 ## Docs
 
-- `CONTEXT.md` — lenguaje ubicuo del dominio
-- `docs/adr/` — decisiones de arquitectura
-- `ROADMAP.md` — slices verticales pendientes
+- `CONTEXT.md`: domain language
+- `docs/adr/`: architecture decisions
+- `ROADMAP.md`: pending work
